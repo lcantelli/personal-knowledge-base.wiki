@@ -6,12 +6,33 @@ To check Health:
 
 To check shards assignment:
 
+`GET _cluster/allocation/explain?pretty`
+
 `GET /_cat/shards?h=index,shard,prirep,state,unassigned.reason`
 
 In case of Unassigned Shars / Allocation Failed:
 
 `POST /_cluster/reroute?retry_failed=true`
 
+To disable an re-enable shard allocation:
+
+```
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": null
+  }
+}
+```
+
+```
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "all"
+  }
+}
+```
 
 ### Useful commands:
 
@@ -30,6 +51,17 @@ POST _reindex?slices=10&refresh&pretty
 }
 ```
 
+In order to check ongoing reindex tasks:
+
+`GET _tasks?detailed=true&actions=*reindex`
+
+Cancel single task:
+
+`POST _tasks/task_id/_cancel`
+
+Cancel all reindex tasks:
+
+`POST _tasks/_cancel?actions=*reindex`
 
 Update aliases:
 
@@ -42,4 +74,18 @@ POST /_aliases
     ]
 }
 ```
+
+Delete documents where criteria:
+
+```
+POST /some_index_name/_delete_by_query
+{
+  "query": {
+    "match": {
+	"advertiserCode": "advertiser"
+    }
+  }
+}
+```
+
 
