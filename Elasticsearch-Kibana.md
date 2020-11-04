@@ -16,7 +16,7 @@ In case of Unassigned Shars / Allocation Failed:
 
 To disable an re-enable shard allocation:
 
-```
+```json
 PUT _cluster/settings
 {
   "persistent": {
@@ -25,7 +25,7 @@ PUT _cluster/settings
 }
 ```
 
-```
+```json
 PUT _cluster/settings
 {
   "persistent": {
@@ -38,7 +38,7 @@ PUT _cluster/settings
 
 Create a copy of an existing index - adjust the number of slices/threads:
 
-```
+```json
 POST _reindex?slices=10&refresh&pretty
 {
   "source": {
@@ -65,7 +65,7 @@ Cancel all reindex tasks:
 
 Update aliases:
 
-```
+```json
 POST /_aliases
 {
     "actions" : [
@@ -77,7 +77,7 @@ POST /_aliases
 
 Delete documents where criteria:
 
-```
+```json
 POST /some_index_name/_delete_by_query
 {
   "query": {
