@@ -88,4 +88,21 @@ POST /some_index_name/_delete_by_query
 }
 ```
 
+```json
+POST some_index_name/_delete_by_query
+{
+  "query":{
+    "bool": {
+      "filter": {
+        "range": {
+          "created_at": {
+            "gte": "2020-10-02T00:00:00",
+            "lte": "2020-10-03T00:00:00"                
+          }
+        }
+      }
+    }
+  }
+}
+```
 
