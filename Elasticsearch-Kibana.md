@@ -1,4 +1,4 @@
-### In case of Health Status = Yellow, to troubleshoot, use DevTools in Kibana:
+### To troubleshoot elasticsearch, use DevTools in Kibana (or curl):
 
 To check Health:
 
